@@ -117,11 +117,11 @@ header {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .student {
+    body:not(#probar-animaciones:target) .student {
         transition: none;
     }
 
-    .student:hover {
+    body:not(#probar-animaciones:target) .student:hover {
         transform: none;
     }
 }
