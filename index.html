@@ -3,18 +3,20 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ATI[UCV]Log 2026-2</title>
+    <title>Directorio | ATI[UCV]Log</title>
     <link rel="icon" sizes="32x32" href="icon/cropped-logonuevo-32x32.png">
     <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
     <link rel="stylesheet" href="css/style.css">
+    <script src="conf/configES.json" defer></script>
+    <script src="js/index.js" defer></script>
 </head>
 <body id="probar-animaciones">
     <header>
         <nav class="site-nav" aria-label="Navegación principal">
-            <div class="brand">ATI<small>[UCV]</small>Log</div>
+            <div class="brand"><span></span><small></small><span></span></div>
             <form class="search" role="search">
-                <input type="search" name="nombre" aria-label="Nombre del estudiante" placeholder="Nombre...">
-                <button type="submit">Buscar</button>
+                <input type="search" name="nombre">
+                <button type="submit"></button>
             </form>
             <div class="user-icon">
                 <img src="icon/userIcon.svg" alt="Usuario">
@@ -24,20 +26,10 @@
     </header>
     <main>
         <section class="directory" aria-labelledby="semester">
-            <h1 id="semester">Semestre 2026-2</h1>
-            <ul class="students">
-                <li class="student">
-                    <a class="student-link" href="28175423/profile.html">
-                        <picture>
-                            <source media="(width < 769px)" srcset="28175423/28175423Small.jpg">
-                            <img src="28175423/28175423Big.jpg" alt="">
-                        </picture>
-                        <p class="student-name">Glenn Páez</p>
-                    </a>
-                </li>
-            </ul>
+            <h1 id="semester"></h1>
+            <ul class="students"></ul>
         </section>
     </main>
-    <footer>Copyright © 2026 Escuela de computación - ATI. Todos los derechos reservados</footer>
+    <footer></footer>
 </body>
 </html>
