@@ -1,22 +1,12 @@
-function initializeProfile() {
-    const [sitePrefix, university, siteSuffix] = config.site;
-    const [brandPrefix, brandUniversity, brandSuffix] = document.querySelector(".brand").children;
-    brandPrefix.textContent = sitePrefix;
-    brandUniversity.textContent = university;
-    brandSuffix.textContent = siteSuffix;
-
+function initializeProfile(config) {
     document.title = `${config.profile} | ${config.site.join("")}`;
-    document.querySelector("footer").textContent = config.copyRight;
-
-    const searchInput = document.querySelector(".search input");
-    searchInput.setAttribute("aria-label", config.name);
-    searchInput.placeholder = `${config.name}...`;
-    document.querySelector(".search button").textContent = config.search;
+    document.querySelector(".brand").href = localizedHref("index.html");
 
     const ci = new URLSearchParams(window.location.search).get("ci");
     const entry = profiles.find((item) => item.ci === ci);
+    const showUnavailable = () => showUnavailableProfile(config.profileUnavailable);
     if (!entry) {
-        showUnavailableProfile();
+        showUnavailable();
         return;
     }
 
@@ -25,23 +15,23 @@ function initializeProfile() {
     script.src = `${encodeURIComponent(entry.ci)}/profile.json`;
     script.addEventListener("load", () => {
         if (typeof profile === "undefined" || profile.ci !== entry.ci) {
-            showUnavailableProfile();
+            showUnavailable();
             return;
         }
 
-        renderProfile(profile);
+        renderProfile(profile, config);
     });
-    script.addEventListener("error", showUnavailableProfile);
+    script.addEventListener("error", showUnavailable);
     document.head.append(script);
 }
 
-function showUnavailableProfile() {
+function showUnavailableProfile(message) {
     const status = document.querySelector("#profile-status");
-    status.textContent = config.profileUnavailable;
+    status.textContent = message;
     status.hidden = false;
 }
 
-function renderProfile(student) {
+function renderProfile(student, config) {
     document.title = `${student.name} | ${config.site.join("")}`;
     document.querySelector("#profile-name").textContent = student.name;
     document.querySelector(".description").textContent = student.description;
@@ -52,7 +42,7 @@ function renderProfile(student) {
     document.querySelector(".profile-photo source").srcset = `${imagePath}Small${student.image_ext}`;
     photo.src = `${imagePath}Big${student.image_ext}`;
 
-    renderPreferences(student);
+    renderPreferences(student, config);
 
     const [beforeEmail, afterEmail = ""] = config.email.split("[email]");
     const emailLink = document.createElement("a");
@@ -62,7 +52,7 @@ function renderProfile(student) {
     document.querySelector(".profile").hidden = false;
 }
 
-function renderPreferences(student) {
+function renderPreferences(student, config) {
     const preferences = document.querySelector(".preferences");
     for (const key of ["color", "book", "music", "video_game", "language"]) {
         const value = student[key];
@@ -81,4 +71,4 @@ function renderPreferences(student) {
     }
 }
 
-initializeProfile();
+initializeLocalizedPage(initializeProfile);

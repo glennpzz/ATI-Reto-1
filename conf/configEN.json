@@ -10,9 +10,11 @@ const config = {
 	"book":["My favorite book is", "My favorite books are"],
 	"music":["My favorite music genre is", "My favorite music genres are"],
 	"video_game":["My favorite video game is", "My favorite video games are"],
-	"language":"Programing languages learned",
+	"language":"Programming languages learned",
 	"email":"Please send me an email to [email], if you need to contact me",
 	"search": "Search",
-	"profile": "Mi perfil",
+	"navigation": "Main navigation",
+	"user": "User",
+	"profile": "My profile",
 	"profileUnavailable": "The requested profile was not found."
 }

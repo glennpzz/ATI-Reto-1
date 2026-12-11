@@ -1,18 +1,6 @@
-function initializeIndex() {
-    const [sitePrefix, university, siteSuffix] = config.site;
-    const [brandPrefix, brandUniversity, brandSuffix] = document.querySelector(".brand").children;
-    brandPrefix.textContent = sitePrefix;
-    brandUniversity.textContent = university;
-    brandSuffix.textContent = siteSuffix;
-
+function initializeIndex(config) {
     document.title = `${config.semester} | ${config.site.join("")}`;
     document.querySelector("#semester").textContent = config.semester;
-    document.querySelector("footer").textContent = config.copyRight;
-
-    const searchInput = document.querySelector(".search input");
-    searchInput.setAttribute("aria-label", config.name);
-    searchInput.placeholder = `${config.name}...`;
-    document.querySelector(".search button").textContent = config.search;
 
     renderProfiles(profiles);
 }
@@ -24,8 +12,7 @@ function renderProfiles(profileList) {
     const cards = profileList.map(({ ci, image_ext, name }) => {
         const card = template.content.firstElementChild.cloneNode(true);
         const link = card.querySelector(".student-link");
-        const query = new URLSearchParams({ ci });
-        link.href = `profile.html?${query}`;
+        link.href = localizedHref("profile.html", { ci });
 
         const imagePath = `${ci}/${ci}`;
         card.querySelector("source").srcset = `${imagePath}Small${image_ext}`;
@@ -46,4 +33,4 @@ function renderProfiles(profileList) {
 }
 
 // Los scripts con defer se ejecutan en orden después de analizar el HTML.
-initializeIndex();
+initializeLocalizedPage(initializeIndex);

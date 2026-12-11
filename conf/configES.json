@@ -13,6 +13,8 @@ const config = {
 	"language":"Lenguajes de programación aprendidos",
 	"email":"Si necesitan comunicarse conmigo me pueden escribir a [email]",
 	"search": "Buscar",
+	"navigation": "Navegación principal",
+	"user": "Usuario",
 	"profile": "Mi perfil",
 	"profileUnavailable": "No se encontró el perfil solicitado."
 }
