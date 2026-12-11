@@ -199,6 +199,10 @@ footer {
     background-color: var(--main-color);
 }
 
+.profile[hidden] {
+    display: none;
+}
+
 .profile-photo picture {
     flex: 1;
     min-width: 0;
