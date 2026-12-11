@@ -1,0 +1,24 @@
+const profile = {
+    "name": "Glenn Páez",
+    "description": "Soy estudiante de la Facultad de Ciencias de la Universidad Central de Venezuela (UCV) y estoy en séptimo semestre de la carrera. Me apasionan la programación, especialmente el área de bases de datos, y las finanzas. Trabajo en una app de finanzas personales con mis amigos. Me gustan los deportes, las apuestas deportivas y la música.",
+    "color": "Azul",
+    "book": [
+        "El Caballero de la Armadura Oxidada"
+    ],
+    "music": [
+        "Rap",
+        "reguetón"
+    ],
+    "video_game": [
+        "The Last of Us"
+    ],
+    "language": [
+        "C++",
+        "Python"
+    ],
+    "email": "glennpaez17@gmail.com",
+    "ci": "28175423",
+    "gender": "masculino",
+    "birth_date": "17/09/2001",
+    "image_ext": ".jpg"
+}
