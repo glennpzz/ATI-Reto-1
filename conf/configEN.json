@@ -15,6 +15,7 @@ const config = {
 	"search": "Search",
 	"noSearchResults": "No profiles have this text in their name: [query]",
 	"navigation": "Main navigation",
+	"menu": "Menu",
 	"user": "User",
 	"profile": "My profile",
 	"profileUnavailable": "The requested profile was not found."

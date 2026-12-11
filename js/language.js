@@ -11,6 +11,7 @@ function initializeLocalizedPage(initializePage) {
     script.addEventListener("load", () => {
         document.documentElement.lang = language;
         renderSharedTexts(config);
+        initializeMenu(config);
         initializePage(config);
     });
     document.head.append(script);
@@ -23,13 +24,30 @@ function renderSharedTexts(config) {
     });
 
     document.querySelector(".site-nav").setAttribute("aria-label", config.navigation);
-    document.querySelector(".user-icon img").alt = config.user;
     document.querySelector("footer").textContent = config.copyRight;
 
     const searchInput = document.querySelector(".search input");
     searchInput.setAttribute("aria-label", config.name);
     searchInput.placeholder = `${config.name}...`;
     document.querySelector(".search button").textContent = config.search;
+}
+
+function initializeMenu(config) {
+    const menu = document.querySelector(".menu-icon");
+    menu.setAttribute("aria-label", config.menu);
+    menu.addEventListener("click", () => {
+        const expanded = menu.getAttribute("aria-expanded") === "true";
+        menu.setAttribute("aria-expanded", String(!expanded));
+    });
+
+    const shortcut = document.querySelector(".profile-shortcut");
+    shortcut.setAttribute("aria-label", config.profile);
+    shortcut.querySelector(".profile-shortcut-label").textContent = config.profile;
+    // El paso 4 del laboratorio coloca el perfil propio al principio del directorio.
+    const [ownProfile] = profiles;
+    if (ownProfile) {
+        shortcut.href = localizedHref("profile.html", { ci: ownProfile.ci });
+    }
 }
 
 function localizedHref(page, parameters = {}) {

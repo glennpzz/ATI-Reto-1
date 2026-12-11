@@ -15,6 +15,7 @@ const config = {
 	"search": "Buscar",
 	"noSearchResults": "Não há perfis que tenham no nome: [query]",
 	"navigation": "Navegação principal",
+	"menu": "Menu",
 	"user": "Usuário",
 	"profile": "Meu perfil",
 	"profileUnavailable": "O perfil solicitado não foi encontrado."
