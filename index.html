@@ -8,6 +8,7 @@
     <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
     <link rel="stylesheet" href="css/style.css">
     <script src="conf/configES.json" defer></script>
+    <script src="data/index.json" defer></script>
     <script src="js/index.js" defer></script>
 </head>
 <body id="probar-animaciones">
@@ -30,6 +31,17 @@
             <ul class="students"></ul>
         </section>
     </main>
+    <template id="student-template">
+        <li class="student">
+            <a class="student-link">
+                <picture>
+                    <source media="(width < 769px)">
+                    <img alt="">
+                </picture>
+                <p class="student-name"></p>
+            </a>
+        </li>
+    </template>
     <footer></footer>
 </body>
 </html>
