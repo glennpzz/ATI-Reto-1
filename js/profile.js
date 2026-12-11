@@ -2,6 +2,14 @@ function initializeProfile(config) {
     document.title = `${config.profile} | ${config.site.join("")}`;
     document.querySelector(".brand").href = localizedHref("index.html");
 
+    const searchForm = document.querySelector(".search");
+    searchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const term = searchForm.elements.namedItem("nombre").value.trim();
+        const parameters = term ? { nombre: term } : {};
+        window.location.assign(localizedHref("index.html", parameters));
+    });
+
     const ci = new URLSearchParams(window.location.search).get("ci");
     const entry = profiles.find((item) => item.ci === ci);
     const showUnavailable = () => showUnavailableProfile(config.profileUnavailable);

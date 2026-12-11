@@ -108,6 +108,17 @@ header {
     line-height: 1.2;
 }
 
+.search-status {
+    margin: 0;
+    color: var(--accent-color);
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.search-status:not(:empty) {
+    padding-block: 1.25rem 0.5rem;
+}
+
 .students {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
